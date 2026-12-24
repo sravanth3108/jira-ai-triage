@@ -23,3 +23,34 @@ Jira Cloud (KAN)
    │  POST /rest/api/3/issue/{key}/comment
    ▼
 Live AI Triage Comment on Ticket
+```
+
+Sample Output{
+  "category": "Security",
+  "urgency": "Critical",
+  "suggested_fix": "Immediately revoke all active sessions for the user and force a password reset. Escalate to the Security Operations Center (SOC) to investigate potential credential compromise.",
+  "needs_escalation": true
+}
+
+Setup & UsageClone the repositoryBashgit clone [https://github.com/sravanth3108/jira-ai-triage.git](https://github.com/sravanth3108/jira-ai-triage.git)
+cd jira-ai-triage
+Create a virtual environment & install dependenciesBashpython -m venv venv
+# Windows:
+.\venv\Scripts\Activate.ps1
+# Mac/Linux:
+source venv/bin/activate
+
+pip install google-genai pydantic requests python-dotenv
+
+Configure environment variablesCreate a .env file in the root directory:Code snippet
+```
+GEMINI_API_KEY=your_gemini_api_key
+JIRA_DOMAIN=your-site.atlassian.net
+JIRA_EMAIL=your_email@example.com
+JIRA_API_TOKEN=your_jira_api_token
+JIRA_PROJECT_KEY=KAN
+```
+
+Run the pipelineBashpython jira_triage.py
+
+Security Note.env and venv/ are excluded via .gitignore so API keys and tokens are never committed.Intended for personal/sandbox Jira instances rather than production enterprise data without proper security review.Next Steps (Roadmap)Add a local RAG knowledge base (Chroma) so triage fixes cite actual IT troubleshooting documentation.Wrap the pipeline in a FastAPI webhook endpoint triggered automatically when new Jira tickets are created.
